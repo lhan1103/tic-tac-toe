@@ -11,7 +11,7 @@
 <body>
   <!-- Mode Select Screen -->
   <div id="screen-mode" class="screen active">
-    <div class="deco">✕ ○ ✕</div>
+    <div class="deco" aria-hidden="true">✕ ○ ✕</div>
     <h1>Tic Tac Toe</h1>
     <div class="mode-buttons">
       <button onclick="startGame('ai')">vs Computer</button>
@@ -21,7 +21,7 @@
 
   <!-- Game Screen -->
   <div id="screen-game" class="screen">
-    <div id="status"></div>
+    <div id="status" role="status" aria-live="polite"></div>
     <div id="board">
       <div class="cell" onclick="handleClick(0)"></div>
       <div class="cell" onclick="handleClick(1)"></div>
@@ -51,6 +51,8 @@
       document.getElementById('screen-mode').classList.remove('active');
       document.getElementById('screen-game').classList.add('active');
     }
+
+    function newGame() { /* implemented in Task 3 */ }
   </script>
 </body>
 </html>
