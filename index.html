@@ -104,6 +104,7 @@
       currentPlayer: 'X',
       mode: 'ai',                 // 'ai' | '2p'
       gameOver: false,
+      winner: null,               // { player, indices } | null
       aiTurn: false,
     };
 
@@ -128,16 +129,18 @@
 
       state.board[index] = state.currentPlayer;
 
-      if (checkWinner(state.board) || state.board.every(c => c !== null)) {
+      const result = checkWinner(state.board);
+      if (result || state.board.every(c => c !== null)) {
         state.gameOver = true;
+        state.winner = result || null;
         render();
         return;
       }
 
       state.currentPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
 
-      if (state.mode === 'ai' && state.currentPlayer === 'O') {
-        state.aiTurn = true;
+      if (state.mode === 'ai' && state.currentPlayer === 'O') { // X=human, O=AI
+        state.aiTurn = true; // aiMove() must set aiTurn = false when done
         render();
         setTimeout(aiMove, 500);
       } else {
@@ -153,7 +156,7 @@
         cell.className = 'cell' + (val === 'X' ? ' x' : val === 'O' ? ' o' : '');
       });
 
-      const winner = checkWinner(state.board);
+      const winner = state.winner;
       const statusEl = document.getElementById('status');
 
       if (winner) {
@@ -182,6 +185,7 @@
       state.currentPlayer = 'X';
       state.mode = mode;
       state.gameOver = false;
+      state.winner = null;
       state.aiTurn = false;
       document.getElementById('screen-mode').classList.remove('active');
       document.getElementById('screen-game').classList.add('active');
