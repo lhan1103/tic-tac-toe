@@ -167,6 +167,7 @@
       if (result || state.board.every(c => c !== null)) {
         state.gameOver = true;
         state.winner = result;
+        state.currentPlayer = 'X';
         render();
       } else {
         state.currentPlayer = 'X';
@@ -174,8 +175,9 @@
       }
     }
 
+    const cells = Array.from(document.querySelectorAll('.cell'));
+
     function render() {
-      const cells = document.querySelectorAll('.cell');
       cells.forEach((cell, i) => {
         const val = state.board[i];
         cell.textContent = val === 'X' ? '✕' : val === 'O' ? '○' : '';
