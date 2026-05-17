@@ -107,7 +107,43 @@
       aiTurn: false,
     };
 
-    function checkWinner(board) { return null; } // replaced in Task 4
+    function checkWinner(board) {
+      const lines = [
+        [0,1,2],[3,4,5],[6,7,8], // rows
+        [0,3,6],[1,4,7],[2,5,8], // columns
+        [0,4,8],[2,4,6],          // diagonals
+      ];
+      for (const [a,b,c] of lines) {
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+          return { player: board[a], indices: [a,b,c] };
+        }
+      }
+      return null;
+    }
+
+    function handleClick(index) {
+      if (state.gameOver) return;
+      if (state.aiTurn) return;
+      if (state.board[index] !== null) return;
+
+      state.board[index] = state.currentPlayer;
+
+      if (checkWinner(state.board) || state.board.every(c => c !== null)) {
+        state.gameOver = true;
+        render();
+        return;
+      }
+
+      state.currentPlayer = state.currentPlayer === 'X' ? 'O' : 'X';
+
+      if (state.mode === 'ai' && state.currentPlayer === 'O') {
+        state.aiTurn = true;
+        render();
+        setTimeout(aiMove, 500);
+      } else {
+        render();
+      }
+    }
 
     function render() {
       const cells = document.querySelectorAll('.cell');
