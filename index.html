@@ -107,6 +107,8 @@
       aiTurn: false,
     };
 
+    function checkWinner(board) { return null; } // replaced in Task 4
+
     function render() {
       const cells = document.querySelectorAll('.cell');
       cells.forEach((cell, i) => {
@@ -119,9 +121,7 @@
       const statusEl = document.getElementById('status');
 
       if (winner) {
-        winner.indices.forEach(i => {
-          document.querySelectorAll('.cell')[i].classList.add('win');
-        });
+        winner.indices.forEach(i => cells[i].classList.add('win'));
         if (state.mode === 'ai') {
           statusEl.textContent = winner.player === 'X' ? 'You win!' : 'Computer wins!';
         } else {
