@@ -148,6 +148,30 @@
       }
     }
 
+    function aiMove() {
+      const empty = state.board
+        .map((val, i) => val === null ? i : null)
+        .filter(i => i !== null);
+
+      if (empty.length === 0) {
+        state.aiTurn = false;
+        return;
+      }
+
+      const pick = empty[Math.floor(Math.random() * empty.length)];
+      state.board[pick] = 'O';
+      state.aiTurn = false;
+
+      if (checkWinner(state.board) || state.board.every(c => c !== null)) {
+        state.gameOver = true;
+        state.winner = checkWinner(state.board);
+        render();
+      } else {
+        state.currentPlayer = 'X';
+        render();
+      }
+    }
+
     function render() {
       const cells = document.querySelectorAll('.cell');
       cells.forEach((cell, i) => {
