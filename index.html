@@ -149,6 +149,7 @@
     }
 
     function aiMove() {
+      if (state.gameOver || !state.aiTurn) return;
       const empty = state.board
         .map((val, i) => val === null ? i : null)
         .filter(i => i !== null);
@@ -162,9 +163,10 @@
       state.board[pick] = 'O';
       state.aiTurn = false;
 
-      if (checkWinner(state.board) || state.board.every(c => c !== null)) {
+      const result = checkWinner(state.board);
+      if (result || state.board.every(c => c !== null)) {
         state.gameOver = true;
-        state.winner = checkWinner(state.board);
+        state.winner = result;
         render();
       } else {
         state.currentPlayer = 'X';
