@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+  <style>
+    /* styles go here in Task 2 */
+  </style>
+</head>
+<body>
+  <!-- Mode Select Screen -->
+  <div id="screen-mode" class="screen active">
+    <div class="deco">✕ ○ ✕</div>
+    <h1>Tic Tac Toe</h1>
+    <div class="mode-buttons">
+      <button onclick="startGame('ai')">vs Computer</button>
+      <button onclick="startGame('2p')">2 Players</button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="screen-game" class="screen">
+    <div id="status"></div>
+    <div id="board">
+      <div class="cell" onclick="handleClick(0)"></div>
+      <div class="cell" onclick="handleClick(1)"></div>
+      <div class="cell" onclick="handleClick(2)"></div>
+      <div class="cell" onclick="handleClick(3)"></div>
+      <div class="cell" onclick="handleClick(4)"></div>
+      <div class="cell" onclick="handleClick(5)"></div>
+      <div class="cell" onclick="handleClick(6)"></div>
+      <div class="cell" onclick="handleClick(7)"></div>
+      <div class="cell" onclick="handleClick(8)"></div>
+    </div>
+    <div class="game-buttons">
+      <button onclick="newGame()">New Game</button>
+      <button onclick="showModeSelect()">Change Mode</button>
+    </div>
+  </div>
+
+  <script>
+    // JS goes here in Tasks 3–5
+
+    function showModeSelect() {
+      document.getElementById('screen-mode').classList.add('active');
+      document.getElementById('screen-game').classList.remove('active');
+    }
+
+    function startGame(mode) {
+      document.getElementById('screen-mode').classList.remove('active');
+      document.getElementById('screen-game').classList.add('active');
+    }
+  </script>
+</body>
+</html>
